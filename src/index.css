@@ -1,0 +1,174 @@
+/*Color for light mode*/
+:root {
+  --bg: #fff8f0;
+  --surface: #ffffff;
+  --surface-2: #fff0e0;
+  --card: var(--surface); /* always follow the surface color */
+  --text: #2b1a12;
+  --text-muted: #6b5648;
+  --border: #ebdccb;
+
+  --primary: #c2410c;
+  --primary-hover: #9a3412;
+  --on-primary: #ffffff;
+  --accent: #ffc93c;
+  --on-accent: #2b1a12;
+  --brand: #ff7a1a;
+
+  --success: #2e7d4f;
+  --error: #b42318;
+  --error-bg: #fde4e0;
+  --selected-bg: #ffe9d2;
+
+  /* Order status badges */
+  --pending-bg: #fff0c2;
+  --pending-text: #7a4a00;
+  --preparing-bg: #dcebfa;
+  --preparing-text: #124a80;
+  --completed-bg: #dff1e5;
+  --completed-text: #1e6b3a;
+  --cancelled-bg: #fde4e0;
+  --cancelled-text: #9a1c12;
+
+  --font-heading: "Nunito", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/*For darkmode*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a110c;
+    --surface: #261913;
+    --surface-2: #33231a;
+    --text: #fff3e6;
+    --text-muted: #cdb8a5;
+    --border: #4a3427;
+
+    --primary: #ff8a3d;
+    --primary-hover: #ffa05e;
+    --on-primary: #1a110c;
+
+    --success: #5fd08f;
+    --error: #ff8a80;
+    --error-bg: #3b1a16;
+    --selected-bg: #3d2416;
+
+    --pending-bg: #4a3500;
+    --pending-text: #ffd470;
+    --preparing-bg: #12304f;
+    --preparing-text: #9ccbf5;
+    --completed-bg: #14391f;
+    --completed-text: #8fd6a4;
+    --cancelled-bg: #4a1d17;
+    --cancelled-text: #ffa89a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #1a110c;
+  --surface: #261913;
+  --surface-2: #33231a;
+  --text: #fff3e6;
+  --text-muted: #cdb8a5;
+  --border: #4a3427;
+
+  --primary: #ff8a3d;
+  --primary-hover: #ffa05e;
+  --on-primary: #1a110c;
+  --brand:#ce9871;
+
+  --success: #5fd08f;
+  --error: #ff8a80;
+  --error-bg: #3b1a16;
+  --selected-bg: #3d2416;
+
+  --pending-bg: #4a3500;
+  --pending-text: #ffd470;
+  --preparing-bg: #12304f;
+  --preparing-text: #9ccbf5;
+  --completed-bg: #14391f;
+  --completed-text: #8fd6a4;
+  --cancelled-bg: #4a1d17;
+  --cancelled-text: #ffa89a;
+}
+
+html, body {
+  overflow-y: scroll;
+    overflow-x: hidden;
+}
+.fixed-top,
+.fixed-bottom,
+.is-fixed,
+.sticky-top {
+  padding-right: 0 !important;
+  margin-right: 0 !important;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  transition:
+    background-color 0.3s,
+    color 0.3s;
+}
+
+h1,
+h2,
+h3,
+.btn,
+.price {
+  font-family: var(--font-heading);
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+h1 {
+  font-weight: 900;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.1;
+}
+
+h2 {
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3vw, 2.25em);
+}
+h3 {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+.btn {
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+.btn:hover {
+  background: var(--primary-hover);
+}
+
+.badge {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/*Font set up*/
+@font-face {
+  font-family: "Nunito";
+  src: url("/fonts/Nunito-Variables.woff2") format("woff2");
+  font-weight: 200 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/Inter-Variables.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}

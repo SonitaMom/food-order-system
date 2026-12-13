@@ -1,0 +1,124 @@
+.brand-logo {
+  height: 48px;
+  width: auto;
+}
+
+.desktop-nav,
+.phone-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 16px;
+}
+
+.navbar .menus.nav-link {
+  display: flex;
+  align-items: center;
+  padding: 8px 26px;
+  border-radius: 50px;
+  color: var(--text);
+  transition:
+    background 0.3s ease-in-out,
+    color 0.3s ease-in-out;
+}
+.nav-link,
+.cart-icon-wrap,
+.cart-icon-wrap svg {
+  transition: none;  
+}
+
+
+.cart-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.cart-badge {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  font-size: 0.65rem;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.navbar .menus.nav-link:hover,
+.navbar .menus.nav-link:focus-visible {
+  background: var(--primary);
+  color: var(--on-primary);
+  outline: none;
+}
+
+.phone-nav {
+  display: none;
+}
+
+.mode-change {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 16px;
+}
+
+.mode-icon-change{
+  rotate: calc(2px);
+}
+
+@media (max-width: 991.98px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .phone-nav {
+    display: flex;
+  }
+
+  .navbar .phone-nav .menus.nav-link {
+    padding: 8px 16px; 
+  }
+
+  .brand-logo {
+    height: 40px;
+  }
+
+  .dark-mode,
+  .light-mode {
+    display: none;
+  }
+
+  .mode-change {
+    border-radius: 50%;
+    padding: 4px;
+  }
+}
+
+@media (max-width: 447.98px) {
+  .phone-nav {
+    display: flex;
+    position: fixed;
+    left: 5px;
+    right: 5px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    z-index: 1030;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  }
+
+  .navbar .phone-nav .menus.nav-link {
+    flex: 1; /* the three icons share the width evenly */
+    justify-content: center;
+    min-height: 40px; /* comfortable touch size */
+    padding: 8px 12px;
+  }
+}

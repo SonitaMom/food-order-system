@@ -1,0 +1,85 @@
+.menu-card {
+  width: auto;
+  /* margin-top: 5rem; */
+  border: 1px solid var(--border);
+}
+
+.food-image {
+  height: 15rem;
+  object-fit: cover;
+}
+
+.food-rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.star-icon{
+  font-size: 12px;
+  color: var(--accent);
+}
+
+.status {
+  padding: 3px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.available {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.sold-out {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.order-btn{
+  border: none;
+  border-radius: 10px;
+  color: var(--text);
+  padding: 0.3rem 0.7rem;
+}
+.available-btn{
+  background: var(--brand);
+  border: 1px solid var(--border);
+}
+.unavailable-btn{
+  background-color: var(--error);
+  opacity: 70%;
+}
+
+.fav-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+.fav-on {
+  color: #e0354b;
+}
+
+.food-name{
+    /* font-size: 16px; */
+    padding: 10px 0;
+    font-weight: 900;
+}
+
+.food-desc{
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.confirm-modal{
+  padding: 2rem;
+}
+
+.confirm-card-btns button{
+  padding: 0.6rem 2rem;
+  border: none;
+}
+
