@@ -23,7 +23,7 @@ function CategoryFilter({category,setCategory}){
                     <option value="Rice">Rice</option>
                     <option value="Noodle">Noodle</option>
                     <option value="Fast Food">Fast Food</option>
-                    <option value="Dink">Drink</option>
+                    <option value="Drink">Drink</option>
                     <option value="Snack">Snack</option>
                 </select>
             </div>

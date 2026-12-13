@@ -68,6 +68,95 @@ export const initialFoods = [
     image:
       "../images/pizza.jpg",
   },
+  {
+  id: "F006",
+  name: "Bai Sach Chrouk",
+  rating: 5,
+  category: "Rice",
+  price: 2.5,
+  available: true,
+  description:
+    "Classic Khmer breakfast of grilled marinated pork over broken rice with pickled vegetables.",
+  image: "../images/bay-sach-jrouk.jpg",
+},
+{
+  id: "F007",
+  name: "Fish Amok",
+  rating: 5,
+  category: "Rice",
+  price: 5.5,
+  available: true,
+  description:
+    "Steamed fish curry with coconut milk and kroeung paste, served with steamed rice.",
+  image: "../images/amok.jpg",
+},
+{
+  id: "F008",
+  name: "Samlor Korko",
+  rating: 4,
+  category: "Rice",
+  price: 4.5,
+  available: false,
+  description:
+    "Traditional Khmer stirring soup with vegetables, roasted rice, and pork, served with rice.",
+  image: "../images/somlor-korko.jpg",
+},
+{
+  id: "F009",
+  name: "Num Banh Chok",
+  rating: 5,
+  category: "Noodle",
+  price: 2.0,
+  available: true,
+  description:
+    "Fresh rice noodles topped with green fish curry gravy and crisp herbs and vegetables.",
+  image: "../images/nom-banhjok.jpg",
+},
+{
+  id: "F010",
+  name: "Lort Cha",
+  rating: 4,
+  category: "Noodle",
+  price: 3.5,
+  available: true,
+  description:
+    "Short, thick rice noodles stir-fried with egg, bean sprouts, and chives in a sweet soy sauce.",
+  image: "../images/lot-cha.jpg",
+},
+{
+  id: "F011",
+  name: "Khmer Pork Skewers",
+  rating: 4,
+  category: "Fast Food",
+  price: 2.0,
+  available: false,
+  description:
+    "Charcoal-grilled pork skewers marinated with lemongrass and palm sugar, served with sweet chili dip.",
+  image: "../images/sach-ang.jpg",
+},
+
+{
+  id: "F012",
+  name: "Khmer Iced Coffee",
+  rating: 4,
+  category: "Drink",
+  price: 1.5,
+  available: true,
+  description:
+    "Strong Cambodian-roasted coffee sweetened with condensed milk, served over ice.",
+  image: "../images/khmer-ice-coffee.jpg",
+},
+{
+  id: "F013",
+  name: "Fresh Coconut Water",
+  rating: 5,
+  category: "Drink",
+  price: 1.5,
+  available: true,
+  description:
+    "Chilled coconut water served straight from a young green coconut.",
+  image: "../images/coconut.jpg",
+},
 
   
 ];
