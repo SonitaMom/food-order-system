@@ -58,19 +58,21 @@ const toggleFavorite = (id) =>
   const clearCart = () =>setCart([]);
   
   //new order from the cart
-  const placeOrder = (customer) =>{
-    const newOrder ={
-      orderNumber: "ORD-" + Date.now().toString().slice(-8),
-      customer,
-      items:cart,
-      total:subtotal,
-      date:new Date().toLocaleString(),
-      status: "Pending",
-    };
-    setOrder((prev)=> [newOrder, ...prev]);
-    setCart([]);
-    return newOrder;
+ const placeOrder = ({ fee, total, ...customer }) => {
+  const newOrder = {
+    orderNumber: "ORD-" + Date.now().toString().slice(-8),
+    customer,          
+    items: cart,
+    subtotal,
+    fee,
+    total,             
+    date: new Date().toLocaleString(),
+    status: "Pending",
   };
+  setOrder((prev) => [newOrder, ...prev]);
+  setCart([]);
+  return newOrder;
+};
 
   //admin
   const updateOrderStatus=(orderNumber, status)=> setOrder((prev) =>prev.map((o) => (o.orderNumber === orderNumber? {...o, status}:o)));

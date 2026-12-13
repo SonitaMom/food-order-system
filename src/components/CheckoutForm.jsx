@@ -4,6 +4,7 @@ import { useCart } from "./CartContext";
 import { Button, Container, Form } from "react-bootstrap";
 import "../styles/checkOut.css";
 import Footer from "./Footer";
+import { DELIVERY_FEE } from "../data/foods";
 
 // Set the validation for each input
 const customerForm = {
@@ -41,9 +42,13 @@ function validate(values) {
 
 function CheckoutForm() {
   const { cart, subtotal, placeOrder } = useCart();
+
   const [form, setForm] = useState(customerForm);
   const [errors, setErrors] = useState({});
   const [order, setOrder] = useState(null);
+
+  const fee = subtotal > 0 ? DELIVERY_FEE : 0;
+  const grand = subtotal + fee;
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -59,7 +64,7 @@ function CheckoutForm() {
     setErrors(nextErrors);
 
     if (Object.keys(nextErrors).length === 0) {
-      const newOrder = placeOrder(form);
+      const newOrder = placeOrder({ ...form, fee, total: grand });
       setOrder(newOrder);
     }
   };
@@ -76,6 +81,9 @@ function CheckoutForm() {
             Order Number : <strong>{order.orderNumber}</strong>
           </h5>
           <p>Payment : {order.customer.payment}</p>
+
+          <p>Subtotal : ${order.subtotal.toFixed(2)}</p>
+          <p>Delivery Fee : ${order.fee.toFixed(2)}</p>
           <p>Total : ${order.total.toFixed(2)}</p>
           <div className="d-flex align-items-center justify-content-center gap-3 btns flex-wrap">
             <Button as={Link} to="/" className="primary btn-confirm">
@@ -187,8 +195,10 @@ function CheckoutForm() {
               onChange={handleChange}
             />
           </Form.Group>
+          <div>Subtotal : ${subtotal.toFixed(2)}</div>
+          <div>Delivery Fee : ${fee.toFixed(2)}</div>
           <p>
-            <strong>Total: ${subtotal.toFixed(2)}</strong>
+            <strong>Total: ${grand.toFixed(2)}</strong>
           </p>
           <Button type="submit" className="primary">
             Place Order

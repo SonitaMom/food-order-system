@@ -3,8 +3,8 @@ import { useCart } from "./CartContext";
 import CartItem from "./CartItem";
 import Container from "react-bootstrap/Container";
 import "../styles/shopping_card.css";
+import { DELIVERY_FEE } from "../data/foods";
 
-const DELIVERY_FEE = 1.5;
 
 function ShoppingCart() {
   const { cart, updateQty, removeFromCart, subtotal } = useCart();

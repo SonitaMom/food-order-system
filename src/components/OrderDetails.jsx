@@ -1,3 +1,4 @@
+import { DELIVERY_FEE } from "../data/foods";
 const STEPS = ["Pending", "Preparing", "Completed"];
 
 function OrderDetails({ order, adminMode, onStatusChange, onBack }) {
@@ -7,9 +8,12 @@ function OrderDetails({ order, adminMode, onStatusChange, onBack }) {
 
   const cancelled = order.status === "Cancelled";
   const stepIndex = STEPS.indexOf(order.status);
-  const fee = order.deliveryFee ?? 0;
-  const subtotal = order.items.reduce((s, i) => s + i.price * i.qty, 0);
-  const grand = subtotal + fee;
+  const subtotal =
+  order.subtotal ??
+  order.items.reduce((s, i) => s + i.price * i.qty, 0);
+const fee = order.fee ?? DELIVERY_FEE;
+const grand = order.total ?? subtotal + fee;
+
 
  
     return (
